@@ -705,9 +705,18 @@ spec:
       echo "Using OpenEMR container ($OPENEMR_VERSION) for database cleanup..."
       echo "Testing MySQL connection to: \${MYSQL_HOST}"
 
-      # Install MySQL client
-      echo "Installing MySQL client..."
-      apk add --no-cache mysql-client
+      # Ensure MySQL/MariaDB client is available and configure RDS TLS CA for MariaDB 11.4+ client
+      echo "Installing MySQL client and configuring RDS TLS CA..."
+      command -v mysql >/dev/null 2>&1 || apk add --no-cache mysql-client
+      mkdir -p /root/certs/mysql/server /etc/my.cnf.d
+      if curl --fail --silent --show-error --retry 3 \
+        --cacert /swarm-pieces/ssl/certs/ca-certificates.crt \
+        -o /root/certs/mysql/server/mysql-ca \
+        https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem; then
+        printf "[client]\nssl-ca=/root/certs/mysql/server/mysql-ca\n" > /etc/my.cnf.d/rds-ssl.cnf
+      else
+        printf "[client]\nssl-verify-server-cert=OFF\n" > /etc/my.cnf.d/rds-ssl.cnf
+      fi
 
       # Test connection with timeout
       echo "Waiting for MySQL connection..."
@@ -805,8 +814,17 @@ spec:
     - |
       echo "Starting database cleanup attempt $db_attempt..."
 
-      # Install mysql client
-      apk add --no-cache mysql-client
+      # Ensure MySQL/MariaDB client is available and configure RDS TLS CA for MariaDB 11.4+ client
+      command -v mysql >/dev/null 2>&1 || apk add --no-cache mysql-client
+      mkdir -p /root/certs/mysql/server /etc/my.cnf.d
+      if curl --fail --silent --show-error --retry 3 \
+        --cacert /swarm-pieces/ssl/certs/ca-certificates.crt \
+        -o /root/certs/mysql/server/mysql-ca \
+        https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem; then
+        printf "[client]\nssl-ca=/root/certs/mysql/server/mysql-ca\n" > /etc/my.cnf.d/rds-ssl.cnf
+      else
+        printf "[client]\nssl-verify-server-cert=OFF\n" > /etc/my.cnf.d/rds-ssl.cnf
+      fi
 
       # Test database connection
       echo "Testing database connection..."

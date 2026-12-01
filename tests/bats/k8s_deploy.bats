@@ -321,3 +321,13 @@ K8S_DEPLOY="${PROJECT_ROOT}/k8s/deploy.sh"
   [[ "$output" =~ "ssl-cert-arn" ]]
   rm -f "$FUNC_FILE"
 }
+
+@test "UNIT: check_and_ensure_database configures RDS TLS CA and surfaces MySQL errors" {
+  FUNC_FILE=$(extract_function "$K8S_DEPLOY" "check_and_ensure_database")
+  grep -Fq 'https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem' "$FUNC_FILE"
+  grep -Fq 'ssl-ca=/root/certs/mysql/server/mysql-ca' "$FUNC_FILE"
+  grep -Fq '/etc/my.cnf.d/rds-ssl.cnf' "$FUNC_FILE"
+  grep -Fq 'cat /tmp/mysql-check.err' "$FUNC_FILE"
+  ! grep -Fq 'mysql -h \${MYSQL_HOST} -u \${MYSQL_USER} -p\${MYSQL_PASSWORD} -e "SELECT 1;" 2>/dev/null' "$FUNC_FILE"
+  rm -f "$FUNC_FILE"
+}

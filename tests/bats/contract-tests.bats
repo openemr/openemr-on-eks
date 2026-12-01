@@ -584,3 +584,34 @@ _all_tf_output_names() {
 @test "CONTRACT: credential rotation Dockerfile uses -slim base image" {
   grep -q 'python:.*-slim' "$CRED_ROT_DOCKERFILE"
 }
+
+@test "CONTRACT: OpenEMR deployment and DB helper pods configure RDS TLS CA for MariaDB 11.4+ client" {
+  local clean_script="${SCRIPTS_DIR}/clean-deployment.sh"
+  local restore_script="${SCRIPTS_DIR}/restore.sh"
+  local tls_ci_script="${SCRIPTS_DIR}/ci/test-openemr-mysql-tls.sh"
+
+  # Main deployment configures /etc/my.cnf.d/rds-ssl.cnf, preserves CA across openemr.sh rsync, and removes --skip-ssl
+  grep -Fq 'https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem' "$DEPLOYMENT_YAML"
+  grep -Fq 'ssl-ca=/root/certs/mysql/server/mysql-ca' "$DEPLOYMENT_YAML"
+  grep -Fq '/etc/my.cnf.d/rds-ssl.cnf' "$DEPLOYMENT_YAML"
+  grep -Fq 'cat /root/certs/mysql/server/mysql-ca >> /swarm-pieces/ssl/certs/ca-certificates.crt' "$DEPLOYMENT_YAML"
+  grep -Fq "sed -i 's/ --skip-ssl//g' /root/devtoolsLibrary.source" "$DEPLOYMENT_YAML"
+
+  # k8s/deploy.sh db-check-pod configures RDS TLS CA and fails fast on pod Failed phase
+  grep -Fq 'https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem' "$K8S_DEPLOY_SCRIPT"
+  grep -Fq 'ssl-ca=/root/certs/mysql/server/mysql-ca' "$K8S_DEPLOY_SCRIPT"
+  grep -Fq '/etc/my.cnf.d/rds-ssl.cnf' "$K8S_DEPLOY_SCRIPT"
+  grep -Fq 'if [ "$pod_phase" = "Failed" ]' "$K8S_DEPLOY_SCRIPT"
+
+  # scripts/clean-deployment.sh configures RDS TLS CA in both initial and retry db-cleanup-pod specs
+  [ "$(grep -Fc 'ssl-ca=/root/certs/mysql/server/mysql-ca' "$clean_script")" -ge 2 ]
+  [ "$(grep -Fc '/etc/my.cnf.d/rds-ssl.cnf' "$clean_script")" -ge 2 ]
+
+  # scripts/restore.sh passes --ssl-ca when verifying password inside the OpenEMR pod
+  grep -Fq 'mysql --ssl-ca=/root/certs/mysql/server/mysql-ca -h "$db_endpoint"' "$restore_script"
+
+  # CI workflow runs the live OpenEMR MySQL TLS integration test
+  [ -x "$tls_ci_script" ]
+  grep -Fq 'openemr-mysql-tls-check:' "$CONTRACT_WORKFLOW"
+  grep -Fq './scripts/ci/test-openemr-mysql-tls.sh' "$CONTRACT_WORKFLOW"
+}

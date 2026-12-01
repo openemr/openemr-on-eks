@@ -1740,7 +1740,7 @@ reset_rds_master_password() {
                 test_pod=$(kubectl get pods -n openemr -l app=openemr -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || echo "")
 
                 if [ -n "$test_pod" ]; then
-                    if kubectl exec "$test_pod" -n openemr -c openemr -- mysql -h "$db_endpoint" -u openemr -p"$terraform_password" -e "SELECT 1;" > /dev/null 2>&1; then
+                    if kubectl exec "$test_pod" -n openemr -c openemr -- mysql --ssl-ca=/root/certs/mysql/server/mysql-ca -h "$db_endpoint" -u openemr -p"$terraform_password" -e "SELECT 1;" > /dev/null 2>&1; then
                         echo -e "${GREEN}   ✅ Password change verified - database connection successful${NC}"
                         return 0
                     else
@@ -1806,7 +1806,7 @@ restore_rds_cluster_from_snapshot() {
     # Get configuration from Terraform
     local db_subnet_group_name vpc_security_group_ids engine_version
     db_subnet_group_name=$(terraform_with_retry output -raw aurora_db_subnet_group_name 2>/dev/null || echo "")
-    engine_version=$(terraform_with_retry output -raw aurora_engine_version 2>/dev/null || echo "8.0.mysql_aurora.3.12.0")
+    engine_version=$(terraform_with_retry output -raw aurora_engine_version 2>/dev/null || echo "8.0.mysql_aurora.3.14.0")
 
     # Log the engine version being used
     echo -e "${BLUE}   Using engine version: $engine_version${NC}"

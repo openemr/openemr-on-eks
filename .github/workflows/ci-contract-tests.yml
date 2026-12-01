@@ -159,3 +159,19 @@ jobs:
 
       - name: Run ALL BATS tests
         run: bats tests/bats/*.bats
+
+  openemr-mysql-tls-check:
+    name: OpenEMR MySQL TLS Client Integration
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install yq
+        run: |
+          chmod +x scripts/ci/install-yq.sh
+          ./scripts/ci/install-yq.sh
+
+      - name: Run OpenEMR MySQL TLS integration test
+        run: |
+          chmod +x scripts/ci/test-openemr-mysql-tls.sh
+          ./scripts/ci/test-openemr-mysql-tls.sh

@@ -252,3 +252,8 @@ SCRIPT="${SCRIPTS_DIR}/clean-deployment.sh"
   [[ "$output" =~ "RESULT=us-east-1" ]]
   rm -f "$FUNC_FILE"
 }
+
+@test "db-cleanup-pod configures RDS TLS CA for MariaDB 11.4+ client in both pod definitions" {
+  [ "$(grep -Fc 'ssl-ca=/root/certs/mysql/server/mysql-ca' "$SCRIPT")" -ge 2 ]
+  [ "$(grep -Fc '/etc/my.cnf.d/rds-ssl.cnf' "$SCRIPT")" -ge 2 ]
+}

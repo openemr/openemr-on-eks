@@ -182,7 +182,7 @@ def restore_cluster_from_snapshot(
     engine = details["engine"]
     port = details["port"]
     subnet_group = terraform_output("aurora_db_subnet_group_name")
-    engine_version = terraform_output("aurora_engine_version") or "8.0.mysql_aurora.3.12.0"
+    engine_version = terraform_output("aurora_engine_version") or "8.0.mysql_aurora.3.14.0"
     sg_id = terraform_data.rds_security_group_id()
 
     log.info(f"Restoring cluster {cluster_id} from {snapshot_id}")

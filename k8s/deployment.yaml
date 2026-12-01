@@ -128,6 +128,10 @@ spec:
           # Download MySQL CA certificate for secure RDS connections
           curl --cacert /swarm-pieces/ssl/certs/ca-certificates.crt -o /root/certs/mysql/server/mysql-ca --create-dirs https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem && \
           chown apache /root/certs/mysql/server/mysql-ca && \
+          mkdir -p /etc/my.cnf.d && \
+          printf "[client]\nssl-ca=/root/certs/mysql/server/mysql-ca\n" > /etc/my.cnf.d/rds-ssl.cnf && \
+          cat /root/certs/mysql/server/mysql-ca >> /swarm-pieces/ssl/certs/ca-certificates.crt && \
+          if [ -f /root/devtoolsLibrary.source ]; then sed -i 's/ --skip-ssl//g' /root/devtoolsLibrary.source; fi && \
 
           # Setting up crontab for Apache graceful restart (daily at 11 PM)
           echo "1 23 * * * httpd -k graceful" >> /etc/crontabs/root && \

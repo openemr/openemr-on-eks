@@ -444,27 +444,58 @@ spec:
       echo "Using OpenEMR container ($OPENEMR_VERSION) for database check..."
       echo "Testing MySQL connection to: \${MYSQL_HOST}"
 
-      # Install MySQL client
-      apk add --no-cache mysql-client
+      # Ensure MySQL/MariaDB client is available (pre-installed in OpenEMR 8.x)
+      command -v mysql >/dev/null 2>&1 || apk add --no-cache mysql-client
 
-      # Test connection and check/create database
+      # Configure RDS TLS CA bundle for MariaDB 11.4+ client (which enables
+      # --ssl-verify-server-cert by default for non-loopback hosts and otherwise
+      # rejects RDS certificates with ERROR 2026 self-signed certificate in chain).
+      mkdir -p /root/certs/mysql/server /etc/my.cnf.d
+      if [ -n "\${MYSQL_SSL_CA_FILE:-}" ] && [ -s "\${MYSQL_SSL_CA_FILE}" ]; then
+        cp "\${MYSQL_SSL_CA_FILE}" /root/certs/mysql/server/mysql-ca
+      else
+        curl --fail --silent --show-error --retry 3 \
+          --cacert /swarm-pieces/ssl/certs/ca-certificates.crt \
+          -o /root/certs/mysql/server/mysql-ca \
+          https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem || true
+      fi
+      if [ -s /root/certs/mysql/server/mysql-ca ]; then
+        printf "[client]\nssl-ca=/root/certs/mysql/server/mysql-ca\n" > /etc/my.cnf.d/rds-ssl.cnf
+      else
+        printf "[client]\nssl-verify-server-cert=OFF\n" > /etc/my.cnf.d/rds-ssl.cnf
+      fi
+
+      # Test connection (with retry for Aurora Serverless v2 wake-up) and check/create database
       echo "Testing database connection..."
-      mysql -h \${MYSQL_HOST} -u \${MYSQL_USER} -p\${MYSQL_PASSWORD} -e "SELECT 1;" 2>/dev/null || {
-        echo "❌ Failed to connect to MySQL database"
+      db_connected=0
+      for conn_attempt in 1 2 3 4 5 6 7 8 9 10; do
+        if mysql -h "\${MYSQL_HOST}" -u "\${MYSQL_USER}" -p"\${MYSQL_PASSWORD}" -e "SELECT 1;" >/dev/null 2>/tmp/mysql-check.err; then
+          db_connected=1
+          break
+        fi
+        if [ "\$conn_attempt" -lt 10 ]; then
+          echo "Connection attempt \${conn_attempt}/10 failed, retrying in 2s..."
+          sleep 2
+        fi
+      done
+      if [ "\$db_connected" -ne 1 ]; then
+        echo "❌ Failed to connect to MySQL database:"
+        cat /tmp/mysql-check.err >&2 || true
         exit 1
-      }
+      fi
 
       echo "✅ Successfully connected to MySQL database"
 
       # Check if openemr database exists
       echo "Checking if 'openemr' database exists..."
-      DB_EXISTS=\$(mysql -h \${MYSQL_HOST} -u \${MYSQL_USER} -p\${MYSQL_PASSWORD} -e "SHOW DATABASES LIKE 'openemr';" 2>/dev/null | grep -c "openemr" || true)
+      DB_EXISTS=\$(mysql -h "\${MYSQL_HOST}" -u "\${MYSQL_USER}" -p"\${MYSQL_PASSWORD}" -e "SHOW DATABASES LIKE 'openemr';" 2>/tmp/mysql-check.err | grep -c "openemr" || true)
       DB_EXISTS=\${DB_EXISTS:-0}
 
       if [ "\$DB_EXISTS" = "0" ]; then
         echo "⚠️  'openemr' database does not exist, creating empty database..."
-        mysql -h \${MYSQL_HOST} -u \${MYSQL_USER} -p\${MYSQL_PASSWORD} -e "CREATE DATABASE openemr CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;" 2>/dev/null || {
-          echo "❌ Failed to create openemr database"
+        mysql -h "\${MYSQL_HOST}" -u "\${MYSQL_USER}" -p"\${MYSQL_PASSWORD}" -e "CREATE DATABASE IF NOT EXISTS openemr CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;" 2>/tmp/mysql-check.err || {
+          echo "❌ Failed to create openemr database:"
+          cat /tmp/mysql-check.err >&2 || true
           exit 1
         }
         echo "✅ Empty 'openemr' database created successfully"
@@ -490,8 +521,10 @@ EOF
             break
         fi
 
-        if [ $attempt -eq $max_attempts ]; then
-            log_error "Database check failed after $max_attempts attempts"
+        local pod_phase
+        pod_phase=$(kubectl get pod db-check-pod -n "$temp_namespace" -o jsonpath='{.status.phase}' 2>/dev/null || echo "")
+        if [ "$pod_phase" = "Failed" ] || [ $attempt -eq $max_attempts ]; then
+            log_error "Database check failed (pod phase: ${pod_phase:-unknown}, attempt $attempt/$max_attempts)"
             kubectl logs db-check-pod -n "$temp_namespace" 2>/dev/null || true
             kubectl delete namespace "$temp_namespace" 2>/dev/null || true
             return 1
