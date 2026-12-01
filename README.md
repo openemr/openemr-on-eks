@@ -53,7 +53,7 @@
 <td>
   <img src="https://img.shields.io/badge/Python-3.15-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Go-1.27-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
-  <img src="https://img.shields.io/badge/Terraform-1.17.1-7B42BC?style=flat&logo=terraform&logoColor=white" alt="Terraform">
+  <img src="https://img.shields.io/badge/Terraform-1.17.2-7B42BC?style=flat&logo=terraform&logoColor=white" alt="Terraform">
   <img src="https://img.shields.io/badge/EKS-Auto%20Mode-FF9900?style=flat&logo=amazoneks&logoColor=white" alt="EKS Auto Mode">
   <img src="https://img.shields.io/badge/Kubernetes-1.37-326CE5?style=flat&logo=kubernetes&logoColor=white" alt="Kubernetes">
   <img src="https://img.shields.io/badge/Aurora-MySQL%208.0-4479A1?style=flat&logo=mysql&logoColor=white" alt="Aurora MySQL">
@@ -469,7 +469,7 @@ The diagram below is auto-generated from the Terraform source code using [Terrav
 
 ### **Required Tools and Versions**
 
-#### **Terraform Installation (Required: v1.17.1 or newer)**
+#### **Terraform Installation (Required: v1.17.2 or newer)**
 
 ```bash
 # Option 1: Install via Homebrew (macOS/Linux)
@@ -477,17 +477,17 @@ brew tap hashicorp/tap
 brew install hashicorp/tap/terraform
 
 # Option 2: Download directly from HashiCorp (All platforms)
-# Visit: https://releases.hashicorp.com/terraform/1.17.1/
+# Visit: https://releases.hashicorp.com/terraform/1.17.2/
 # Download the appropriate binary for your OS and architecture
 # Extract and add to your PATH
 
 # Option 3: Use tfenv for version management (Recommended)
 brew install tfenv
-tfenv install 1.17.1
-tfenv use 1.17.1
+tfenv install 1.17.2
+tfenv use 1.17.2
 
 # Verify installation
-terraform --version  # Should show v1.17.1 or newer
+terraform --version  # Should show v1.17.2 or newer
 ```
 
 #### **Other Required Tools**
@@ -581,11 +581,11 @@ cd openemr-on-eks
 brew install awscli helm jq kubectl terraform
 
 # Alternative: Install latest Terraform directly from HashiCorp
-# Download from: https://releases.hashicorp.com/terraform/1.17.1/
+# Download from: https://releases.hashicorp.com/terraform/1.17.2/
 # Or use tfenv for version management:
 # brew install tfenv
-# tfenv install 1.17.1
-# tfenv use 1.17.1
+# tfenv install 1.17.2
+# tfenv use 1.17.2
 
 # Configure AWS credentials
 aws configure
@@ -706,11 +706,11 @@ Next steps for first-time deployment:
    • **✅ Logging Status**: Fully functional with test logs, Apache logs, and forward protocol support
    • Optional: Enhanced monitoring stack: cd /path/to/openemr-on-eks/monitoring && ./install-monitoring.sh
    • Enhanced stack includes:
-     - Prometheus v92.17.0 (metrics & alerting)
+     - Prometheus v94.3.0 (metrics & alerting)
      - Grafana (dashboards with auto-discovery)
      - Loki v7.0.0 (log aggregation with S3 storage)
      - Tempo v2.26.0 (distributed tracing with S3 storage, microservice mode)
-     - Mimir v6.2.2 (long-term metrics storage)
+     - Mimir v6.2.3 (long-term metrics storage)
      - OTeBPF v1.0.0 (eBPF auto-instrumentation)
      - AlertManager (Slack integration support)
      - OpenEMR-specific monitoring (ServiceMonitor, PrometheusRule)
@@ -963,7 +963,7 @@ cd ../scripts
 
 **What this optional monitoring stack adds:**
 
-- 📊 **Prometheus**: kube-prometheus-stack v92.17.0 (metrics collection & alerting)
+- 📊 **Prometheus**: kube-prometheus-stack v94.3.0 (metrics collection & alerting)
 - 📈 **Grafana**: 20+ pre-built Kubernetes dashboards with auto-discovery and secure credentials
   - **AlertManager Integration**: Automatically receives alerts from AlertManager
   - **On-Call Management**: Manages on-call schedules, escalations, and incident response
@@ -975,7 +975,7 @@ cd ../scripts
 - 🔍 **Tempo**: v2.26.0 (distributed tracing with S3 storage in microservice mode, replaces Jaeger)
   - **S3 Storage**: All trace data stored in S3 for durability and scalability
   - **Integration**: Seamless correlation with Loki logs and Prometheus metrics
-- 📈 **Mimir**: v6.2.2 (long-term metrics storage with S3 backend)
+- 📈 **Mimir**: v6.2.3 (long-term metrics storage with S3 backend)
   - **Remote Write**: Prometheus automatically forwards metrics to Mimir for long-term retention
   - **S3 Storage**: All metrics stored in S3 with lifecycle policies
   - **Retention**: 365 days of metrics storage

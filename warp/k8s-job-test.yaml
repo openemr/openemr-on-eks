@@ -103,7 +103,7 @@ spec:
 
           echo "Installing Python dependencies..."
           # Versions pinned to match versions.yaml
-          pip install --no-cache-dir pymysql==1.2.3 boto3==1.43.123
+          pip install --no-cache-dir pymysql==1.2.4 boto3==1.44.16
 
           echo "Extracting warp code from ConfigMap..."
           cd /app

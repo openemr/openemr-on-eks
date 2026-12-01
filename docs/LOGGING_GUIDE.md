@@ -395,7 +395,7 @@ Fluent Bit is deployed as a sidecar container within each OpenEMR pod, providing
 
 ```yaml
 - name: fluent-bit-sidecar
-  image: fluent/fluent-bit:5.1.5
+  image: fluent/fluent-bit:5.2.1
   ports:
   - containerPort: 2020
     name: fluent-bit-http

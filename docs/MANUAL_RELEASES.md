@@ -344,7 +344,7 @@ The manual release workflow is located at:
 | Variable | Description                                                                                 | Default |
 |----------|---------------------------------------------------------------------------------------------|--------|
 | `PYTHON_VERSION` | Python [version](https://www.python.org/doc/versions/) used                                 | `3.15.2` |
-| `SEMVER_PYTHON_PACKAGE_VERSION` | Version of the PyPi ["semver"](https://pypi.org/project/semver/) package to use             | `3.1.0` |
+| `SEMVER_PYTHON_PACKAGE_VERSION` | Version of the PyPi ["semver"](https://pypi.org/project/semver/) package to use             | `3.2.0` |
 
 ### Secrets
 

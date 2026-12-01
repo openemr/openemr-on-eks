@@ -102,7 +102,7 @@ applications:
 ```
 
 Selected current project pins include OpenEMR 8.5.0, EKS 1.37, Terraform
-1.17.1, CI Python 3.15.2, kubectl v1.37.2, Floci 2.4.0 (`applications.floci`),
+1.17.2, CI Python 3.15.2, kubectl v1.37.3, Floci 2.6.0 (`applications.floci`),
 and the `ubuntu-26.04` GitHub runner.
 Always read `versions.yaml` rather than copying this summary into automation.
 

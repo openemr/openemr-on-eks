@@ -66,10 +66,10 @@ permissions:
 # Environment variables for consistent tool versions across all jobs
 env:
   PYTHON_VERSION: '3.15.2'    # Python version for YAML validation and dependencies
-  TERRAFORM_VERSION: '1.17.1' # Terraform version for infrastructure validation
-  KUBECTL_VERSION: 'v1.37.2'  # kubectl version for Kubernetes manifest validation
-  UV_VERSION: '0.13.6'        # uv version for the knowledge MCP package
-  TRIVY_VERSION: '0.76.1'     # Trivy engine version (synced with versions.yaml)
+  TERRAFORM_VERSION: '1.17.2' # Terraform version for infrastructure validation
+  KUBECTL_VERSION: 'v1.37.3'  # kubectl version for Kubernetes manifest validation
+  UV_VERSION: '0.13.10'       # uv version for the knowledge MCP package
+  TRIVY_VERSION: '0.76.2'     # Trivy engine version (synced with versions.yaml)
 
 # Checkout/setup v7 actions require Node 24; the GitHub-hosted runners below provide it.
 # Push/PR runs every job. workflow_dispatch may select a single suite.
@@ -386,7 +386,7 @@ jobs:
 
       # Step 5: Upload SARIF results to GitHub Security tab
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always()
         continue-on-error: true  # Don't fail if GitHub Advanced Security is not enabled
         with:

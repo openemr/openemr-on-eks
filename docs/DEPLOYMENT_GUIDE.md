@@ -52,7 +52,7 @@ This comprehensive guide provides step-by-step instructions for deploying a prod
 ```bash
 # Required tools and minimum versions
 aws-cli >= 2.15.0
-terraform >= 1.17.1
+terraform >= 1.17.2
 kubectl >= 1.29.0
 helm >= 3.12.0
 jq >= 1.6
@@ -972,11 +972,11 @@ Next steps:
    • Basic deployment: CloudWatch logs + Database Insights
    • Optional: Enhanced monitoring stack: cd /path/to/openemr-on-eks/monitoring && ./install-monitoring.sh
    • Enhanced stack includes:
-     - Prometheus v92.17.0 (metrics & alerting)
+     - Prometheus v94.3.0 (metrics & alerting)
      - Grafana (dashboards with auto-discovery)
      - Loki v7.0.0 (log aggregation with S3 storage)
      - Tempo v2.26.0 (distributed tracing with S3 storage, microservice mode)
-     - Mimir v6.2.2 (long-term metrics storage)
+     - Mimir v6.2.3 (long-term metrics storage)
      - OTeBPF v1.0.0 (eBPF auto-instrumentation)
      - AlertManager (Slack integration support)
      - OpenEMR-specific monitoring (ServiceMonitor, PrometheusRule)

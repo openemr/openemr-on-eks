@@ -304,8 +304,8 @@ included in the Test Summary aggregation.
 #### **Environment Configuration**
 
 - **Python**: 3.15.2
-- **Terraform**: 1.17.1
-- **Kubectl**: v1.37.2
+- **Terraform**: 1.17.2
+- **Kubectl**: v1.37.3
 - **Operating System**: `ubuntu-26.04`
 
 #### **Permissions**
@@ -386,7 +386,7 @@ Controlled release management system that allows manual version bumping and rele
 #### **Environment Configuration**
 
 - **Python**: 3.15.2
-- **Semver Package**: 3.1.0
+- **Semver Package**: 3.2.0
 - **Operating System**: `ubuntu-26.04`
 
 #### **Permissions**
@@ -437,8 +437,8 @@ enabled, it creates a report issue with the configured labels. The
 
 #### **Environment Configuration**
 
-- **Terraform**: 1.17.1
-- **Kubectl**: v1.37.2
+- **Terraform**: 1.17.2
+- **Kubectl**: v1.37.3
 - **Operating System**: `ubuntu-26.04`
 - **Tools**: `yq`, `jq`, `curl` for API interactions
 

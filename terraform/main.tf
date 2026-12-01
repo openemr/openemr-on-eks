@@ -6,22 +6,22 @@
 # provisioning across different environments and team members.
 terraform {
   # Minimum Terraform version required for this configuration
-  required_version = ">= 1.17.1"
+  required_version = ">= 1.17.2"
 
   # Provider version constraints to ensure consistent behavior
   # Pinning to specific versions prevents unexpected breaking changes
   required_providers {
     # AWS Provider - Core infrastructure provider for AWS services
-    # Version 6.71.0 satisfies EKS module 21.29.0 constraint (>= 6.59)
+    # Version 6.74.0 satisfies EKS module 21.30.2 constraint (>= 6.59)
     aws = {
       source  = "hashicorp/aws"
-      version = "6.71.0"
+      version = "6.74.0"
     }
     # Kubernetes Provider - For managing Kubernetes resources
-    # Version 3.4.0 supports current Kubernetes API versions and features
+    # Version 3.6.0 supports current Kubernetes API versions and features
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "3.4.0"
+      version = "3.6.0"
     }
     random = {
       source  = "hashicorp/random"

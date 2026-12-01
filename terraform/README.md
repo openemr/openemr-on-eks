@@ -125,8 +125,8 @@ graph TD
 
 - **Purpose**: Provider configuration and data sources
 - **Key Components**:
-  - AWS provider configuration (v6.71.0)
-  - Kubernetes provider configuration (v3.4.0)
+  - AWS provider configuration (v6.74.0)
+  - Kubernetes provider configuration (v3.6.0)
   - Data sources for availability zones, caller identity, and public IP
   - Common tags and local values
 - **Dependencies**: None (foundation file)

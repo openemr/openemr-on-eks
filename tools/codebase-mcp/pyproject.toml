@@ -25,8 +25,8 @@ classifiers = [
   "Topic :: Software Development :: Documentation",
 ]
 dependencies = [
-  "fastmcp==4.1.4",
-  "PyYAML==6.0.3",
+  "fastmcp==4.2.6",
+  "PyYAML==6.0.4",
 ]
 
 [project.optional-dependencies]
