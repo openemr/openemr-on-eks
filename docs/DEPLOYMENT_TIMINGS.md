@@ -13,25 +13,25 @@ This guide provides measured timing data for various operations in the OpenEMR o
 <!-- BEGIN AUTOMATED E2E TIMINGS -->
 ## Latest Automated E2E Timing Report
 
-- **Generated:** 2026-11-02 23:58:06 UTC
+- **Generated:** 2026-12-01 23:31:43 UTC
 - **OpenEMR:** 8.5.0
 - **AWS Region:** us-west-2
 - **Scope:** full 10-step suite
-- **Run ID:** 20261102-160453
-- **Total elapsed:** 10393s (173m 13s)
+- **Run ID:** 20261201-151347
+- **Total elapsed:** 11876s (197m 56s)
 
 | Phase | Status | Seconds | Duration |
 |---|---:|---:|---:|
-| Infrastructure Deployment | SUCCESS | 1435 | 23m 55s |
-| OpenEMR Deployment | SUCCESS | 1409 | 23m 29s |
-| Test Data Deployment | SUCCESS | 290 | 4m 50s |
-| Backup Creation | SUCCESS | 38 | 0m 38s |
-| Monitoring Stack Test | SUCCESS | 821 | 13m 41s |
-| Infrastructure Deletion | SUCCESS | 1305 | 21m 45s |
-| Infrastructure Recreation | SUCCESS | 1569 | 26m 09s |
-| Backup Restoration | SUCCESS | 2115 | 35m 15s |
-| Restoration Verification | SUCCESS | 50 | 0m 50s |
-| Final Cleanup | SUCCESS | 1353 | 22m 33s |
+| Infrastructure Deployment | SUCCESS | 1614 | 26m 54s |
+| OpenEMR Deployment | SUCCESS | 1740 | 29m 00s |
+| Test Data Deployment | SUCCESS | 299 | 4m 59s |
+| Backup Creation | SUCCESS | 45 | 0m 45s |
+| Monitoring Stack Test | SUCCESS | 1143 | 19m 03s |
+| Infrastructure Deletion | SUCCESS | 1326 | 22m 06s |
+| Infrastructure Recreation | SUCCESS | 1637 | 27m 17s |
+| Backup Restoration | SUCCESS | 2371 | 39m 31s |
+| Restoration Verification | SUCCESS | 57 | 0m 57s |
+| Final Cleanup | SUCCESS | 1638 | 27m 18s |
 
 <!-- END AUTOMATED E2E TIMINGS -->
 
